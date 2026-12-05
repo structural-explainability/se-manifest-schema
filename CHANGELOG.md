@@ -13,6 +13,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.6.0] - 2026-12-05
+
+### Added
+
+- Updated `manifest-schema.toml` to allow new class `bibliography`.
+
+---
+
 ## [0.5.2] - 2026-10-20
 
 ### Changed
@@ -265,14 +273,15 @@ Follow these steps exactly when creating a new release.
 
 1.1. `manifest-schema.toml` - update `version` when schema semantics or validator contract changes
 1.2. `CITATION.cff` - update `version` and `date-released`
-1.3. CHANGELOG.md: add section, move unreleased entries, update links
+1.3. `CHANGELOG.md`: add section, move unreleased entries, update links
 1.4. `pyproject.toml` - update build system `fallback-version`
+1.5. `SE_MANIFEST.toml` - update `version`.
 
 ### Task 2. Validate
 
 ```shell
 # Update Python and run repository checks.
-.\sit.ps1
+./sit.ps1
 
 # Update GitHub Actions and pin all action references to immutable SHAs.
 uvx gha-tools autoupdate --pin=all --write .github/workflows
@@ -293,8 +302,8 @@ uv run se-manifest check-version
 uvx se-codeowners generate --strict --output .github/CODEOWNERS
 uvx se-codeowners check
 
-.\rel.ps1
-.\sit.ps1
+./rel.ps1
+./sit.ps1
 ```
 
 ### Task 4. Commit, push, tag
@@ -330,7 +339,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.0
 [0.5.2]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.5.2
 [0.5.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.5.1
 [0.5.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.5.0

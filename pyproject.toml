@@ -140,7 +140,7 @@ packages = ["src/se_manifest_schema"]
 
 [tool.hatch.version]
 # Used when no git tags present (fresh clone, CI). Keep in sync with CITATION.cff.
-fallback-version = "0.5.2"
+fallback-version = "0.6.0"
 # WHY: Version derived from git tags at build time.
 source = "vcs"
 tag-pattern = "^(?:v)?(?P<version>\\d+\\.\\d+\\.\\d+)$"

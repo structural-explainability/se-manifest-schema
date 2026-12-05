@@ -25,7 +25,7 @@ purpose = "Defines required sections, fields, and validation rules for SE_MANIFE
 schema = "se-manifest-schema"
 status = "active"
 title = "Structural Explainability Manifest Schema"
-version = "0.5.2"
+version = "0.6.0"
 
 [manifest]
 allowed_filenames = ["SE_MANIFEST.toml", "MANIFEST.toml"]
@@ -44,7 +44,7 @@ schema_url_field = "schema_url"
 schema_url_required = true
 
 # ------------------------------------------------------------
-# Section registry
+# === Section registry ===
 # ------------------------------------------------------------
 
 [section.meta]
@@ -152,7 +152,7 @@ description = "Identifier resolution and traceability strategy."
 required = true
 
 # ------------------------------------------------------------
-# Field definitions
+# === Field definitions ===
 # ------------------------------------------------------------
 
 [field.repository.name]
@@ -200,7 +200,10 @@ constraints = ["nonempty"]
 required = true
 type = "string"
 
-# --- depends ---
+# ------------------------------------------------------------
+# === Field Depends ===
+# ------------------------------------------------------------
+
 # Each dependency item is a structured dependency declaration.
 # String dependencies are not allowed.
 
@@ -213,7 +216,7 @@ required = true
 type = "list[dependency]"
 
 # ------------------------------------------------------------
-# Custom structured field types
+# === Custom Types ===
 # ------------------------------------------------------------
 # These named types may be used inside field `type` declarations, including
 # list forms such as `list[dependency]`.
@@ -322,7 +325,7 @@ allowed = [
 [formalization_statuses]
 allowed = ["canonical", "auxiliary", "transitional", "superseded"]
 
-# --- exports ---
+# === Field Exports ===
 
 [field.exports.invariants]
 constraints = ["relative-path", "json-file"]
@@ -359,7 +362,7 @@ constraints = ["relative-path", "json-file"]
 required = false
 type = "string"
 
-# --- contract ---
+# === Field Contract ===
 
 [field.contract.contract_version]
 constraints = ["nonempty"]
@@ -388,14 +391,14 @@ type = "string"
 [contract_roles]
 allowed = ["authority", "domain-contract"]
 
-# --- schema ---
+# === Field Schema ===
 
 [field.schema_version]
 constraints = ["semver"]
 required = true
 type = "string"
 
-# --- scope ---
+# === Field Scope ===
 
 [field.scope.includes]
 required = true
@@ -405,7 +408,7 @@ type = "list[string]"
 required = true
 type = "list[string]"
 
-# --- validation ---
+# === Field Validation ===
 # These fields define the repository-local [validation] manifest section.
 # Do not put actual validation entrypoint values in manifest-schema.toml;
 # individual SE_MANIFEST.toml files declare them.
@@ -434,7 +437,7 @@ type = "string"
 required = false
 type = "string"
 
-# --- naming and governance ---
+# === Field Naming and Governance ===
 
 [field.naming.pattern]
 required = false
@@ -449,7 +452,7 @@ constraints = ["relative-path", "toml-file"]
 required = false
 type = "string"
 
-# --- meta ---
+# === Field Meta ===
 
 [field.meta.framework]
 required = false
@@ -471,7 +474,7 @@ type = "string"
 required = false
 type = "string"
 
-# --- compatibility ---
+# === Field Compatibility ===
 
 [field.compatibility.constitution]
 required = false
@@ -497,7 +500,7 @@ type = "list[string]"
 required = false
 type = "list[string]"
 
-# --- citation and traceability ---
+# === Field Citation and Traceability ===
 
 [field.citation.cff]
 required = true
@@ -525,7 +528,9 @@ allowed_fields = [
   "required_compatibility_fields",
 ]
 # ------------------------------------------------------------
-# CLASS REGISTRY (index) - all repo classes, alphabetical
+# === CLASS REGISTRY (index) ===
+# ------------------------------------------------------------
+# All repo classes, alphabetical
 #
 # Class:
 #   The type of SE ecosystem responsibility this repository has
@@ -543,6 +548,7 @@ allowed_fields = [
 #   admin
 #   application
 #   authority_surface_specification
+#   bibliography
 #   constitution
 #   contract
 #   data_companion
@@ -622,6 +628,23 @@ required_repo_name_patterns = [
   "se-{focus}-ui",
   "se-{focus}-app",
 ]
+required_sections = [
+  "meta",
+  "repository",
+  "layer",
+  "depends",
+  "provides",
+  "scope",
+  "citation",
+  "traceability",
+]
+
+[class.bibliography]
+forbidden_sections = ["contract", "exports"]
+optional_sections = ["validation", "naming", "governance"]
+required_compatibility_fields = []
+required_layer_roles = ["bibliography"]
+required_repo_name_patterns = ["se-bibliography-{focus}"]
 required_sections = [
   "meta",
   "repository",

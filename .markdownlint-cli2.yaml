@@ -1,7 +1,9 @@
 # ============================================================
 # .markdownlint-cli2.yaml (ALL-PY-SRC-PYPI-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-04
+#
+# REQ: Delete any other markdown configuration files to avoid conflicts.
 #
 # WHAT: Configures Markdown validation for published Python packages.
 #       YAML is a human-readable configuration file format.
@@ -36,13 +38,17 @@
 # CUSTOM: Adjust file exclusions and rules for project requirements.
 # ============================================================
 
-# === Authored Markdown inputs ===
+# =================================
+# === INPUT GLOBS ===
+# =================================
 
 globs:
   - "**/*.md"
 
 
-# === Generated, dependency, cache, and non-source ignores ===
+# =================================
+# === IGNORES ===
+# =================================
 
 ignores:
   # WHY: Virtual environments and dependency trees are not authored Markdown.
@@ -85,31 +91,40 @@ ignores:
   - "**/.github/CODEOWNERS"
 
 
-# === Published package Markdown rules ===
+# =================================
+# === CONFIG RULES ===
+# =================================
 
-# WHY: Apply the publication standard rather than the relaxed ALL-REPOS rules.
-# WHY: Replace ensures disabled rules in .markdownlint.jsonc do not
-#      prevent stricter validation here.
+config:
+  default: true # WHY: Enable the standard Markdown rules.
+
+  # === Line length ===
+
+  MD013:
+    line_length: 100 # WHY: Keep authored prose readable in source and diffs.
+    headings: false # WHY: Long headings may be needed for clarity.
+    tables: false # WHY: Long table cells may be needed for readability.
+    code_blocks: false # WHY: Long code lines should not be wrapped by Markdown lint.
+
+  # === Document structure ===
+
+  MD025: false # WHY: Allow multiple top-level headings in README/docs/index style files.
+
+  # === Inline HTML ===
+
+  MD033: false # WHY: Allow HTML embeds, details, video, images, and custom layouts.
+
+# =================================
+# === OVERRIDES (FILE-SPECIFIC) ===
+# =================================
 
 overrides:
+  # WHY: GitHub templates are Markdown fragments, not standalone documents.
   - filter:
-      - "**/*.md"
-    combine: replace
+      - "**/PULL_REQUEST_TEMPLATE.md"
+      - "**/pull_request_template.md"
+      - "**/PULL_REQUEST_TEMPLATE/**/*.md"
+      - "**/ISSUE_TEMPLATE/**/*.md"
+    combine: merge
     config:
-      default: true # WHY: Enable the standard Markdown rules.
-
-      # === Line length ===
-
-      MD013:
-        line_length: 100 # WHY: Keep authored prose readable in source and diffs.
-        headings: false # WHY: Long headings may be needed for clarity.
-        tables: false # WHY: Long table cells may be needed for readability.
-        code_blocks: false # WHY: Long code lines should not be wrapped by Markdown lint.
-
-      # === Document structure ===
-
-      MD025: false # WHY: Allow multiple top-level headings in README/docs/index style files.
-
-      # === Inline HTML ===
-
-      MD033: false # WHY: Allow HTML embeds, details, video, images, and custom layouts.
+      MD041: false # WHY: Templates do not require a top-level heading.
