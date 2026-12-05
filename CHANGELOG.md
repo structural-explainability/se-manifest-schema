@@ -13,6 +13,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.6.1] - 2026-12-05
+
+### Added
+
+- Added `se-bibliography` to `required_repo_name_patterns` list.
+
+---
+
 ## [0.6.0] - 2026-12-05
 
 ### Added
@@ -339,7 +347,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.1
 [0.6.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.0
 [0.5.2]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.5.2
 [0.5.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.5.1
