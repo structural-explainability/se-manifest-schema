@@ -11,6 +11,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+- Updated version in `manifest-schema.toml`
+- Supporting file update with `pup-up` for security updates, etc.
+
 ---
 
 ## [0.6.1] - 2026-12-05
