@@ -279,7 +279,7 @@ Follow these steps exactly when creating a new release.
 
 ### Task 1. Update release metadata (manual edits)
 
-1.1. `manifest-schema.toml` - update `version` when schema semantics or validator contract changes
+1.1. IMPORTANT UPDATE ROOT FILE: `manifest-schema.toml` - update `version` when schema semantics or validator contract changes
 1.2. `CITATION.cff` - update `version` and `date-released`
 1.3. `CHANGELOG.md`: add section, move unreleased entries, update links
 1.4. `pyproject.toml` - update build system `fallback-version`
@@ -292,7 +292,7 @@ Follow these steps exactly when creating a new release.
 ./sit.ps1
 
 # Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools autoupdate --pin=all --write .github/workflows
+uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
 
 # Audit the resulting GitHub configuration for security findings.
 uvx zizmor@latest .github/

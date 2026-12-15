@@ -25,7 +25,7 @@ purpose = "Defines required sections, fields, and validation rules for SE_MANIFE
 schema = "se-manifest-schema"
 status = "active"
 title = "Structural Explainability Manifest Schema"
-version = "0.6.0"
+version = "0.6.1"
 
 [manifest]
 allowed_filenames = ["SE_MANIFEST.toml", "MANIFEST.toml"]
