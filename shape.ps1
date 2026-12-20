@@ -4,46 +4,32 @@
 ============================================================
 shape.ps1 (ALL-REPOS) - Show Project Shape
 ============================================================
-Updated: 2026-11-28
+Updated: 2026-12-06
+FOR: Windows PowerShell. On macOS or Linux, use shape.sh instead.
 
-WHAT: A PowerShell script that lists the files and directories
-      currently present in a project.
-      PowerShell scripts use the .ps1 file extension.
+WHAT: Lists the files and folders in a project, skipping generated
+      folders such as .venv and site. Read-only: changes nothing.
 
-WHEN: Use when reviewing or sharing the current project structure.
-      Running the script is optional.
+HOW: 1. Open the project folder in VS Code.
+        Use one VS Code window per project.
+        Check: the Explorer (left side) shows shape.ps1 at the top level,
+        not inside another folder. If not, choose File > Open Folder
+        and select the folder that contains shape.ps1.
+     2. Open a terminal: in the VS Code menu, choose Terminal > New Terminal.
+        It opens in the project folder and uses PowerShell.
+     3. Paste this command and press Enter:
 
-WHY: Provide a concise, copyable view of the current project
-     structure for communication and collaboration.
+        .\shape.ps1
 
-POWERSHELL: PowerShell is a command shell and scripting language.
-            Windows includes Windows PowerShell 5.1.
-            The newer PowerShell (pwsh) is free and cross-platform.
-            Windows, macOS, and Linux users can install pwsh.
+     If Windows says running scripts is disabled, paste this,
+     press Enter, then run the command above again:
 
-HOW: Open a PowerShell terminal in the project root and run:
+        Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
-     .\shape.ps1
+     This allows scripts in this terminal window only.
 
-TOOLS: PowerShell inspects the local file system.
-       Git, Python, and other development tools are not required.
-
-SKILLS: PowerShell, scripting, project structure,
-        file-system navigation, and technical communication.
-
-OBS: Displays paths relative to the project root.
-OBS: Uses forward slashes for cross-platform consistency.
-OBS: Lists files and directories whether or not Git tracks them.
-OBS: Includes newly created files and empty directories.
-OBS: Excludes common generated, cached, and build directories.
-OBS: Collapsed directories are listed without their contents.
-OBS: Does not modify project files or directories.
-
-OBS: Loads optional project-specific configuration from
-     shape.config.psd1 when present.
-
-CUSTOM: Create shape.config.psd1 to extend standard exclusions
-        and collapsed directories without modifying this script.
+CUSTOM: To skip or collapse more folders in one project,
+        add shape.config.psd1 (see the CONFIGURE sections below).
 ============================================================
 #>
 

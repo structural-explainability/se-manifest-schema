@@ -11,7 +11,24 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
-- Updated version in `manifest-schema.toml`
+---
+
+## [0.7.0] - 2026-12-20
+
+### Added
+
+- Added the `illuminator` repository class for interactive
+  investigations of structural relationships.
+- Added the `se-illuminator-{focus}` repository naming pattern.
+- Added the `illuminator` role group, capability profile,
+  layer order, and graph entry-point designation.
+
+### Changed
+
+- Updated the manifest schema to 0.7.0.
+- Updated the role capability map to 0.2.0.
+- Extended semantic graph permissions to preserve authority
+  boundaries for illuminators.
 - Supporting file update with `pup-up` for security updates, etc.
 
 ---
@@ -288,20 +305,37 @@ Follow these steps exactly when creating a new release.
 1.4. `pyproject.toml` - update build system `fallback-version`
 1.5. `SE_MANIFEST.toml` - update `version`.
 
-### Task 2. Validate
+### Task 2. Set Up & Validate
+
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
 
 ```shell
-# Update Python and run repository checks.
-./sit.ps1
+git update-git-for-windows
+uv self update
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
+npx markdownlint-cli2 --fix
+```
 
-# Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
 
-# Audit the resulting GitHub configuration for security findings.
+```shell
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
-# One informational is fine:
-# action functionality is already included by the runner
-#  --> .github\workflows\release-pypi.yml
+```
+
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
+# uvx se-manifest-schema validate-manifest --strict
 
 uv run se-manifest validate-role-capability-map
 uv run se-manifest validate-schema --strict
@@ -344,13 +378,14 @@ Run this after `git push origin vX.Y.Z`; it will fail before that point.
 ## Only As Needed (delete a tag)
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.7.0
 [0.6.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.1
 [0.6.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.0
 [0.5.2]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.5.2

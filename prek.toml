@@ -1,7 +1,7 @@
 # ============================================================
 # prek.toml (ALL-PY-SRC-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-18
 #
 # WHAT: A configuration file for automated Git hooks.
 #       Git tracks changes to project files and records them in commits.
@@ -49,13 +49,13 @@
 #
 # OPTIONAL RECOMMENDED USAGE (run hooks on all Git-tracked files):
 #
-#   git add -A
+#   git add .
 #   uvx prek run --all-files
 #
 # IF CHECKS FAIL: Some hooks automatically fix problems.
 #                 Review the changes, stage them, and run the checks again.
 #
-#   git add -A
+#   git add .
 #   uvx prek run --all-files
 #
 # OPTIONAL SKIP: Bypass local Git hooks when necessary.
@@ -171,7 +171,7 @@ name = "C3) Check for filename case conflicts"
 # ============================================================
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.6"
+rev = "v0.17.8"
 
 # === RUFF FORMAT PYTHON ===
 

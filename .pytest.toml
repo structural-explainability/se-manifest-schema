@@ -1,7 +1,7 @@
 # ============================================================
 # .pytest.toml (ALL-PY-SRC-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-06
 #
 # WHAT: A TOML configuration file for pytest, a Python testing framework.
 #       pytest discovers and executes automated tests to verify code behavior.
@@ -14,7 +14,7 @@
 #
 # HOW: Open a terminal in the repository root and run:
 #
-#      uv run pytest
+#      uv run python -m pytest
 #
 # TOOLS: pytest discovers and executes Python tests.
 #        pytest-cov measures how much project code is exercised by tests.

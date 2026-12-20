@@ -27,7 +27,7 @@
 
 [schema]
 schema_id = "se-role-capability-map-1"
-version = "0.1.0"
+version = "0.2.0"
 status = "draft"
 title = "Structural Explainability Role Capability Map"
 description = "Maps manifest classes to role groups, capability profiles, and semantic graph permissions."
@@ -72,6 +72,7 @@ docs = "documentation"
 engine = "tooling"
 formal_contract = "formal_contract"
 govsrc = "govsrc"
+illuminator = "illuminator"
 implementation = "implementation"
 kernel = "kernel"
 manifest_schema = "manifest_schema"
@@ -160,6 +161,13 @@ emits_human_reports = true
 validates_target_materials = true
 validates_resolution = true
 requires_lock_artifact = true
+exports_contract_artifacts = false
+emits_human_reports = true
+
+[capability_profiles.illuminator]
+validates_target_materials = false
+validates_resolution = false
+requires_lock_artifact = false
 exports_contract_artifacts = false
 emits_human_reports = true
 
@@ -302,6 +310,7 @@ entry_point_role_groups = [
     "application",
     "documentation",
     "govsrc",
+    "illuminator",
     "paper",
     "pilot",
 ]
@@ -324,6 +333,7 @@ forbidden_target_role_groups = [
     "application",
     "example",
     "govsrc",
+    "illuminator",
     "record_system",
 ]
 diagnostic = "SE.ORG.CORE_DEPENDS_ON_DOMAIN"
@@ -342,6 +352,7 @@ source_role_groups = [
 forbidden_target_role_groups = [
     "mapping",
     "govsrc",
+    "illuminator",
 ]
 diagnostic = "SE.ORG.INTERPRETATION_LEAK"
 
@@ -358,6 +369,7 @@ source_role_groups = [
     "schema",
 ]
 forbidden_target_role_groups = [
+    "illuminator",
     "implementation",
     "verification",
     "verifier",
@@ -372,6 +384,7 @@ diagnostic = "SE.ORG.CONTRACT_DEPENDS_ON_IMPL"
 [graph_permissions.no_theory_bypass]
 source_role_groups = [
     "application",
+    "illuminator",
     "implementation",
     "record_system",
     "verifier",
@@ -416,6 +429,7 @@ verifier = 10
 record_system = 11
 govsrc = 12
 documentation = 12
+illuminator = 12
 administration = 13
 pilot = 13
 specification = 13

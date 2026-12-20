@@ -25,7 +25,7 @@ purpose = "Defines required sections, fields, and validation rules for SE_MANIFE
 schema = "se-manifest-schema"
 status = "active"
 title = "Structural Explainability Manifest Schema"
-version = "0.6.1"
+version = "0.7.0"
 
 [manifest]
 allowed_filenames = ["SE_MANIFEST.toml", "MANIFEST.toml"]
@@ -558,6 +558,7 @@ allowed_fields = [
 #   engine
 #   formal_contract
 #   govsrc
+#   illuminator
 #   implementation
 #   kernel
 #   manifest_schema
@@ -833,6 +834,25 @@ required_sections = [
     "citation",
     "traceability",
 ]
+
+[class.illuminator]
+forbidden_sections = ["exports", "contract"]
+optional_sections = ["naming", "governance", "compatibility"]
+required_compatibility_fields = []
+required_layer_roles = ["illuminator"]
+required_repo_name_patterns = ["se-illuminator-{focus}"]
+required_sections = [
+    "meta",
+    "repository",
+    "layer",
+    "depends",
+    "provides",
+    "scope",
+    "citation",
+    "traceability",
+    "validation",
+]
+
 
 [class.implementation]
 forbidden_sections = ["exports"]

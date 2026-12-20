@@ -1,9 +1,11 @@
 # ============================================================
 # SE_MANIFEST.toml (Repository Declaration)
 # ============================================================
+# validate with:
+# uvx se-manifest-schema validate-manifest --strict
 
 schema = "se-manifest-schema"
-schema_version = "0.6.1"
+schema_version = "0.7.0"
 schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
 
 # === Framework Context ===

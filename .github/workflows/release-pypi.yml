@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/release-pypi.yml (ALL-PY-SRC-PYPI-REPOS)
 # ============================================================
-# Updated: 2026-10-24
+# Updated: 2026-12-11 ADD RETRY
 #
 # WHY: Publish a tagged Python package release to PyPI.
 # REQ: Trigger ONLY on version tags like v1.2.3.
@@ -94,11 +94,15 @@ jobs:
       # ============================================================
 
       - name: B1) Create GitHub Release and upload artifacts
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        id: github-release
+        continue-on-error: true
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
+          overwrite_files: true
           files: |
             dist/*.whl
             dist/*.tar.gz
@@ -106,6 +110,28 @@ jobs:
           prerelease: false
           make_latest: true
 
-      - name: B2) Publish to PyPI with Trusted Publishing
+      # WHY: GitHub Release API requests can fail transiently.
+      - name: B2) Wait before retrying GitHub Release
+        if: steps.github-release.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: B3) Retry GitHub Release and upload artifacts
+        if: steps.github-release.outcome == 'failure'
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+          draft: false
+          prerelease: false
+          make_latest: true
+
+      - name: B4) Publish to PyPI with Trusted Publishing
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         # OBS: Uploads dist/* by default; the downloaded artifact lands in dist/.
