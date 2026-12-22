@@ -21,6 +21,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   preserving numerical layer order where applicable.
 - Enforce declared repository naming patterns and required
   layer roles during manifest validation.
+- Change ending message from: `Manifest validation passed.` to `Manifest validation passed using schema version x.y.z.`
 
 ### Added
 
