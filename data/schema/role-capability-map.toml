@@ -27,7 +27,7 @@
 
 [schema]
 schema_id = "se-role-capability-map-1"
-version = "0.2.0"
+version = "0.3.0"
 status = "draft"
 title = "Structural Explainability Role Capability Map"
 description = "Maps manifest classes to role groups, capability profiles, and semantic graph permissions."
@@ -70,6 +70,7 @@ contract = "contract"
 data_companion = "data"
 docs = "documentation"
 engine = "tooling"
+explore = "explore"
 formal_contract = "formal_contract"
 govsrc = "govsrc"
 illuminator = "illuminator"
@@ -143,7 +144,7 @@ requires_lock_artifact = false
 exports_contract_artifacts = false
 emits_human_reports = true
 
-[capability_profiles.tooling]
+[capability_profiles.explore]
 validates_target_materials = false
 validates_resolution = false
 requires_lock_artifact = false
@@ -269,6 +270,13 @@ requires_lock_artifact = true
 exports_contract_artifacts = false
 emits_human_reports = true
 
+[capability_profiles.tooling]
+validates_target_materials = false
+validates_resolution = false
+requires_lock_artifact = false
+exports_contract_artifacts = false
+emits_human_reports = true
+
 [capability_profiles.verification]
 validates_target_materials = true
 validates_resolution = true
@@ -309,6 +317,7 @@ entry_point_role_groups = [
     "administration",
     "application",
     "documentation",
+    "explore",
     "govsrc",
     "illuminator",
     "paper",
@@ -322,16 +331,17 @@ entry_point_role_groups = [
 
 [graph_permissions.no_core_depends_on_domain]
 source_role_groups = [
+    "boundary",
     "constitution",
     "kernel",
     "manifest_schema",
     "substrate",
-    "boundary",
 ]
 forbidden_target_role_groups = [
-    "domain",
     "application",
+    "domain",
     "example",
+    "explore",
     "govsrc",
     "illuminator",
     "record_system",
@@ -345,14 +355,15 @@ diagnostic = "SE.ORG.CORE_DEPENDS_ON_DOMAIN"
 
 [graph_permissions.no_interpretation_leak]
 source_role_groups = [
-    "substrate",
     "boundary",
     "kernel",
+    "substrate",
 ]
 forbidden_target_role_groups = [
-    "mapping",
+    "explore",
     "govsrc",
     "illuminator",
+    "mapping",
 ]
 diagnostic = "SE.ORG.INTERPRETATION_LEAK"
 
@@ -369,6 +380,7 @@ source_role_groups = [
     "schema",
 ]
 forbidden_target_role_groups = [
+    "explore",
     "illuminator",
     "implementation",
     "verification",
@@ -384,6 +396,7 @@ diagnostic = "SE.ORG.CONTRACT_DEPENDS_ON_IMPL"
 [graph_permissions.no_theory_bypass]
 source_role_groups = [
     "application",
+    "explore",
     "illuminator",
     "implementation",
     "record_system",
@@ -413,11 +426,11 @@ kernel = 2
 theory = 3
 formal_contract = 4
 contract = 5
-schema = 6
 mapspec = 6
 policy = 6
-rules = 7
+schema = 6
 profile = 7
+rules = 7
 mapping = 8
 regimes = 8
 adapter = 9
@@ -427,10 +440,11 @@ implementation = 10
 verification = 10
 verifier = 10
 record_system = 11
-govsrc = 12
 documentation = 12
+govsrc = 12
 illuminator = 12
 administration = 13
+explore = 13
 pilot = 13
 specification = 13
 

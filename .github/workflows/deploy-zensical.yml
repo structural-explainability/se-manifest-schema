@@ -70,9 +70,9 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
   # WHY: GitHub Pages is a shared deployment target.
-  # OBS: Do not cancel an in-progress Pages deployment with another deployment.
+  # OBS: A newer deployment supersedes an earlier deployment.
 
 env:
   PYTHONUNBUFFERED: "1" # WHY: Real-time log output in CI.

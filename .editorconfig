@@ -1,7 +1,7 @@
 # ============================================================
 # .editorconfig (ALL-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-21
 #
 # WHAT: A configuration file that defines shared text-formatting conventions.
 #       EditorConfig helps different code editors and IDEs use consistent
@@ -84,6 +84,11 @@ indent_style = space
 
 [LICENSE]
 # WHY: License text should remain plain, stable, and editor-neutral.
+indent_size = 2
+indent_style = space
+
+[NOTICE]
+# WHY: NOTICE text should remain plain, stable, and editor-neutral.
 indent_size = 2
 indent_style = space
 

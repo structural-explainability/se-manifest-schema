@@ -25,7 +25,7 @@ purpose = "Defines required sections, fields, and validation rules for SE_MANIFE
 schema = "se-manifest-schema"
 status = "active"
 title = "Structural Explainability Manifest Schema"
-version = "0.7.0"
+version = "0.8.0"
 
 [manifest]
 allowed_filenames = ["SE_MANIFEST.toml", "MANIFEST.toml"]
@@ -556,6 +556,7 @@ allowed_fields = [
 #   data_companion
 #   docs
 #   engine
+#   explore
 #   formal_contract
 #   govsrc
 #   illuminator
@@ -642,23 +643,6 @@ required_sections = [
     "traceability",
 ]
 
-[class.bibliography]
-forbidden_sections = ["contract", "exports"]
-optional_sections = ["validation", "naming", "governance"]
-required_compatibility_fields = []
-required_layer_roles = ["bibliography"]
-required_repo_name_patterns = ["se-bibliography-{focus}"]
-required_sections = [
-    "meta",
-    "repository",
-    "layer",
-    "depends",
-    "provides",
-    "scope",
-    "citation",
-    "traceability",
-]
-
 [class.authority_surface_specification]
 forbidden_sections = ["contract"]
 optional_sections = [
@@ -671,6 +655,23 @@ optional_sections = [
 required_compatibility_fields = []
 required_layer_roles = ["authority-surface-specification"]
 required_repo_name_patterns = ["accountable-{focus}-spec"]
+required_sections = [
+    "meta",
+    "repository",
+    "layer",
+    "depends",
+    "provides",
+    "scope",
+    "citation",
+    "traceability",
+]
+
+[class.bibliography]
+forbidden_sections = ["contract", "exports"]
+optional_sections = ["validation", "naming", "governance"]
+required_compatibility_fields = []
+required_layer_roles = ["bibliography"]
+required_repo_name_patterns = ["se-bibliography-{focus}"]
 required_sections = [
     "meta",
     "repository",
@@ -779,6 +780,24 @@ optional_sections = ["contract", "naming", "governance", "compatibility"]
 required_compatibility_fields = []
 required_layer_roles = ["engine", "contract-engine", "resolver-engine"]
 required_repo_name_patterns = ["se-{focus}-kit", "se-{focus}-engine"]
+required_sections = [
+    "meta",
+    "repository",
+    "layer",
+    "depends",
+    "provides",
+    "scope",
+    "citation",
+    "traceability",
+    "validation",
+]
+
+[class.explore]
+forbidden_sections = ["exports", "contract"]
+optional_sections = ["naming", "governance", "compatibility"]
+required_compatibility_fields = []
+required_layer_roles = ["explore"]
+required_repo_name_patterns = ["se-explore-{focus}"]
 required_sections = [
     "meta",
     "repository",

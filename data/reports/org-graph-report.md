@@ -1050,6 +1050,7 @@
 -se-manifest-schema -> se-contract-kit (optional, kind=tooling)
 -se-mapping-assurance -> se-mapspec (required, kind=semantic)
 -se-mapping-education -> se-constitution (required, kind=semantic)
+
 - -> se-constitution (required, kind=semantic)
 - -> se-mapping-education-math-g8 (optional, kind=semantic)
 - -> se-constitution (required, kind=semantic)

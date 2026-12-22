@@ -13,6 +13,34 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.8.0] - 2026-12-22
+
+### Planned
+
+- Enhance schema validation to check alphabetical ordering,
+  preserving numerical layer order where applicable.
+- Enforce declared repository naming patterns and required
+  layer roles during manifest validation.
+
+### Added
+
+- Added the `explore` repository class for integrated interactive
+  investigations of Structural Explainability concepts.
+- Added the `se-explore-{focus}` repository naming pattern.
+- Added the `explore` role group, capability profile,
+  layer order, and graph entry-point designation.
+
+### Changed
+
+- Updated the manifest schema to 0.8.0.
+- Updated the role capability map to 0.3.0.
+- Extended semantic graph permissions to preserve authority
+  boundaries for Explore repositories.
+- Standardized alphabetical ordering of repository classes and
+  role groups, preserving numerical layer order.
+
+---
+
 ## [0.7.0] - 2026-12-20
 
 ### Added
@@ -384,7 +412,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.8.0
 [0.7.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.7.0
 [0.6.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.1
 [0.6.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.6.0

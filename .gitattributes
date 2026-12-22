@@ -1,7 +1,7 @@
 # ============================================================
 # .gitattributes (ALL-REPOS)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-21
 #
 # WHAT: A Git configuration file that defines how Git handles project files.
 #       It identifies text and binary files, controls line endings,
@@ -59,6 +59,7 @@
 .python-version  text eol=lf
 CODEOWNERS       text eol=lf
 LICENSE          text eol=lf
+NOTICE           text eol=lf
 uv.lock          text eol=lf
 
 

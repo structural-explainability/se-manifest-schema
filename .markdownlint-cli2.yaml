@@ -1,7 +1,7 @@
 # ============================================================
 # .markdownlint-cli2.yaml (ALL-PY-SRC-PYPI REPOS)
 # ============================================================
-# Updated: 2026-12-06
+# Updated: 2026-12-21
 #
 # WHY: Check authored Markdown while ignoring generated output,
 # dependency directories, virtual environments, caches, and build artifacts.
@@ -59,6 +59,7 @@ ignores:
 
   # WHY: Extensionless repository metadata files are not authored Markdown.
   - "LICENSE"
+  - "NOTICE"
   - "CODEOWNERS"
   - ".github/CODEOWNERS"
   - "**/CODEOWNERS"
