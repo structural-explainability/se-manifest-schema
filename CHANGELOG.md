@@ -11,6 +11,19 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- `validate-manifest` names the schema version it used:
+  `Manifest validation passed using schema version x.y.z.`
+
+### Fixed
+
+- `check-version` accepts both version styles: a `version` written in
+  `pyproject.toml`, or `fallback-version` when the version comes from the git tag.
+  When both are present, both must match `CITATION.cff`.
+- `check-version` reports a missing version as an error message
+  instead of stopping with a traceback.
+
 ---
 
 ## [0.8.0] - 2026-12-22
@@ -21,7 +34,6 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   preserving numerical layer order where applicable.
 - Enforce declared repository naming patterns and required
   layer roles during manifest validation.
-- Change ending message from: `Manifest validation passed.` to `Manifest validation passed using schema version x.y.z.`
 
 ### Added
 

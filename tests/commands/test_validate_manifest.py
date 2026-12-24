@@ -8,7 +8,10 @@ from pathlib import Path
 from typing import Final
 from unittest.mock import patch
 
+import pytest
+
 from se_manifest_schema.commands.validate_manifest import run
+from se_manifest_schema.load import load_schema
 
 MANIFEST_FILE_NAME: Final[str] = "SE_MANIFEST.toml"
 
@@ -17,6 +20,17 @@ def test_validate_explicit_path_passes() -> None:
     repo_root = Path(__file__).parent.parent.parent
     result = run(path=repo_root / MANIFEST_FILE_NAME)
     assert result == 0
+
+
+def test_validate_reports_schema_version(capsys: pytest.CaptureFixture[str]) -> None:
+    repo_root = Path(__file__).parent.parent.parent
+    assert run(path=repo_root / MANIFEST_FILE_NAME) == 0
+
+    version = load_schema()["meta"]["version"]
+    assert (
+        f"Manifest validation passed using schema version {version}."
+        in capsys.readouterr().out
+    )
 
 
 def test_validate_missing_manifest_returns_1(tmp_path: Path) -> None:

@@ -61,5 +61,6 @@ def run(
     if strict and warnings:
         return 1
 
-    print("Manifest validation passed.")
+    schema_version = schema["meta"]["version"]
+    print(f"Manifest validation passed using schema version {schema_version}.")
     return 0

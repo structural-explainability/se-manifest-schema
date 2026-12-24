@@ -1,6 +1,6 @@
 """src/se_manifest_schema/commands/check_version.py.
 
-Check that CITATION.cff and pyproject.toml fallback-version agree.
+Check that CITATION.cff and pyproject.toml versions agree.
 """
 
 from se_manifest_schema.check_version import run as check_version_run
@@ -12,7 +12,7 @@ def run(*, require_tag: bool = False) -> int:
     """Check that all version expressions agree with CITATION.cff.
 
     CITATION.cff is the version source of truth; update it manually before
-    running this command. Compares pyproject.toml fallback-version (and, when
+    running this command. Compares the pyproject.toml versions (and, when
     require_tag is True, the current git tag) against it. Writes nothing.
 
     Args:
@@ -23,6 +23,6 @@ def run(*, require_tag: bool = False) -> int:
     """
     try:
         return check_version_run(require_tag=require_tag)
-    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+    except (FileNotFoundError, TypeError, ValueError, RuntimeError) as exc:
         print(f"ERROR: {exc}")
         return 1

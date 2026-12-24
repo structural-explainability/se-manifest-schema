@@ -3,10 +3,13 @@
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from se_manifest_schema.check_version import (
     EXIT_MISMATCH,
     EXIT_OK,
     get_fallback_version,
+    get_pyproject_versions,
     get_version_from_citation,
     run,
 )
@@ -51,6 +54,62 @@ def test_get_fallback_version_missing_field_raises(tmp_path: Path) -> None:
         assert "fallback-version" in str(exc)
     else:
         raise AssertionError("Expected TypeError")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ('[project]\nversion = "1.2.3"\n', {"version": "1.2.3"}),
+        (
+            (
+                '[project]\ndynamic = ["version"]\n'
+                '[tool.hatch]\nversion.source = "vcs"\n'
+                'version.fallback-version = "1.2.3"\n'
+            ),
+            {"fallback-version": "1.2.3"},
+        ),
+        (
+            (
+                '[project]\nversion = "1.2.3"\n'
+                '[tool.hatch.version]\nfallback-version = "1.2.4"\n'
+            ),
+            {"version": "1.2.3", "fallback-version": "1.2.4"},
+        ),
+    ],
+)
+def test_get_pyproject_versions_reads_each_style(
+    tmp_path: Path, text: str, expected: dict[str, str]
+) -> None:
+    path = tmp_path / "pyproject.toml"
+    path.write_text(text, encoding="utf-8")
+
+    assert get_pyproject_versions(path) == expected
+
+
+def test_get_pyproject_versions_missing_version_raises(tmp_path: Path) -> None:
+    path = tmp_path / "pyproject.toml"
+    path.write_text('[project]\nname = "example"\n', encoding="utf-8")
+
+    with pytest.raises(TypeError, match=r"\[project\] version"):
+        get_pyproject_versions(path)
+
+
+@pytest.mark.parametrize(
+    ("version", "expected"),
+    [(MATCHING_VERSION, EXIT_OK), (DIFFERENT_VERSION, EXIT_MISMATCH)],
+)
+def test_run_compares_version_written_in_pyproject(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: str, expected: int
+) -> None:
+    (tmp_path / "CITATION.cff").write_text(
+        f'version: "{MATCHING_VERSION}"\n', encoding="utf-8"
+    )
+    (tmp_path / "pyproject.toml").write_text(
+        f'[project]\nversion = "{version}"\n', encoding="utf-8"
+    )
+    monkeypatch.chdir(tmp_path)
+
+    assert run() == expected
 
 
 def test_get_version_from_citation_missing_file_raises(tmp_path: Path) -> None:

@@ -84,7 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
     version_parser = subparsers.add_parser(
         "check-version",
         help=(
-            "Check that CITATION.cff and pyproject.toml fallback-version agree. "
+            "Check that CITATION.cff and pyproject.toml versions agree. "
             "Reports a mismatch; does not modify any file."
         ),
     )

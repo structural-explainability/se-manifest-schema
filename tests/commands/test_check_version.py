@@ -55,3 +55,13 @@ def test_check_version_returns_1_on_value_error() -> None:
         result: int = run()
 
     assert result == 1
+
+
+def test_check_version_returns_1_on_type_error() -> None:
+    with patch(
+        "se_manifest_schema.commands.check_version.check_version_run",
+        side_effect=TypeError("pyproject.toml missing [project] version"),
+    ):
+        result: int = run()
+
+    assert result == 1
