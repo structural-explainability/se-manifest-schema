@@ -13,6 +13,16 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.9.1] - 2026-12-24
+
+### Changed
+
+- `validate-manifest --strict` fails when `schema_version` in the manifest
+  is not the current schema version. Without `--strict`, it warns.
+  The message names the file and line, and says how to fix it.
+
+---
+
 ## [0.9.0] - 2026-12-24
 
 ### Added
@@ -449,7 +459,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.9.1
 [0.9.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.9.0
 [0.8.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.8.1
 [0.8.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.8.0
