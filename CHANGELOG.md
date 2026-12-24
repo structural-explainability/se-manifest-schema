@@ -13,6 +13,26 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.9.0] - 2026-12-24
+
+### Added
+
+- `repo-status --root <folder>` reports what needs attention in every
+  repository under a folder: versions that disagree, versions not yet tagged,
+  uncommitted files, commits that differ from GitHub, and failing GitHub checks.
+  It writes nothing.
+
+### Changed
+
+- Updated the manifest schema to 0.9.0. Its rules are the same as in 0.8.0.
+- `check-version` also checks `version` in `lakefile.toml`.
+- `check-version` messages name the file and line, and say how to fix it.
+  On GitHub, each one links to the file in the run summary.
+- `check-version --require-tag` checks the tag GitHub is releasing,
+  even when the commit has more than one tag.
+
+---
+
 ## [0.8.1] - 2026-12-24
 
 ### Changed
@@ -429,7 +449,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.9.0
 [0.8.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.8.1
 [0.8.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.8.0
 [0.7.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.7.0

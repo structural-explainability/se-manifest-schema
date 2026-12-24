@@ -8,6 +8,7 @@ import pytest
 from se_manifest_schema.check_version import (
     EXIT_MISMATCH,
     EXIT_OK,
+    find_version_problems,
     get_fallback_version,
     get_pyproject_versions,
     get_version_from_citation,
@@ -18,6 +19,65 @@ MATCHING_VERSION = "1.2.3"
 DIFFERENT_VERSION = "1.2.4"
 MATCHING_TAG = f"v{MATCHING_VERSION}"
 DIFFERENT_TAG = f"v{DIFFERENT_VERSION}"
+
+
+@pytest.fixture(autouse=True)
+def _not_on_github(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ignore the tag and annotations of the GitHub run that runs these tests."""
+    monkeypatch.delenv("GITHUB_REF_TYPE", raising=False)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+
+
+def make_repo(root: Path, *, lakefile: str = MATCHING_VERSION) -> None:
+    (root / "CITATION.cff").write_text(
+        f'cff-version: "1.2.0"\nversion: "{MATCHING_VERSION}"\n', encoding="utf-8"
+    )
+    (root / "pyproject.toml").write_text(
+        f'[project]\nversion = "{MATCHING_VERSION}"\n', encoding="utf-8"
+    )
+    (root / "lakefile.toml").write_text(
+        f'name = "example"\nversion = "{lakefile}"\n', encoding="utf-8"
+    )
+
+
+def test_run_names_the_lakefile_line_and_the_fix(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    make_repo(tmp_path, lakefile=DIFFERENT_VERSION)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+
+    assert run() == EXIT_MISMATCH
+    out = capsys.readouterr().out
+    assert "lakefile.toml:2: version is 1.2.4, but CITATION.cff:2 says 1.2.3." in out
+    assert 'Fix: set version to "1.2.3" in lakefile.toml.' in out
+    assert "::error file=lakefile.toml,line=2::" in out
+
+
+def test_v_prefix_is_reported_once_in_citation(tmp_path: Path) -> None:
+    make_repo(tmp_path)
+    (tmp_path / "CITATION.cff").write_text(
+        f'version: "v{MATCHING_VERSION}"\n', encoding="utf-8"
+    )
+
+    problems = find_version_problems(tmp_path)
+
+    assert [problem.file for problem in problems] == ["CITATION.cff"]
+    assert problems[0].fix == 'set version to "1.2.3" in CITATION.cff.'
+
+
+def test_run_checks_the_tag_github_is_releasing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    make_repo(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_REF_TYPE", "tag")
+    monkeypatch.setenv("GITHUB_REF_NAME", MATCHING_TAG)
+    assert run(require_tag=True) == EXIT_OK
+
+    monkeypatch.setenv("GITHUB_REF_NAME", DIFFERENT_TAG)
+    assert run(require_tag=True) == EXIT_MISMATCH
+    assert f"git push origin :refs/tags/{DIFFERENT_TAG}" in capsys.readouterr().out
 
 
 def test_get_fallback_version_reads_pyproject(tmp_path: Path) -> None:

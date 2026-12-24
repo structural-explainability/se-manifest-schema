@@ -15,6 +15,8 @@ uv run se-manifest validate-manifest --strict
 
 uv run se-manifest check-version
 uv run se-manifest check-version --require-tag
+
+uv run se-manifest repo-status --root C:/Repos/se
 """
 
 import argparse
@@ -23,6 +25,7 @@ from pathlib import Path
 
 from se_manifest_schema.commands import (
     check_version,
+    repo_status,
     validate_manifest,
     validate_role_capability_map,
     validate_schema,
@@ -41,6 +44,11 @@ DEFAULT_ROLE_CAPABILITY_MAP_PATH = Path("data/schema/role-capability-map.toml")
 def _run_check_version(args: argparse.Namespace) -> int:
     """Check that the version is consistent across CITATION.cff and pyproject.toml."""
     return check_version.run(require_tag=args.require_tag)
+
+
+def _run_repo_status(args: argparse.Namespace) -> int:
+    """Report the release status of every repository under a folder."""
+    return repo_status.run(root=args.root)
 
 
 def _run_validate_manifest(args: argparse.Namespace) -> int:
@@ -84,7 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
     version_parser = subparsers.add_parser(
         "check-version",
         help=(
-            "Check that CITATION.cff and pyproject.toml versions agree. "
+            "Check that CITATION.cff, pyproject.toml, and lakefile.toml versions agree. "
             "Reports a mismatch; does not modify any file."
         ),
     )
@@ -94,6 +102,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="Also require the version to match the current git tag.",
     )
     version_parser.set_defaults(func=_run_check_version)
+
+    # === REPO STATUS COMMAND ===
+
+    status_parser = subparsers.add_parser(
+        "repo-status",
+        help=(
+            "Report what needs attention in every repository under a folder. "
+            "Does not modify any file."
+        ),
+    )
+    status_parser.add_argument(
+        "--root",
+        type=Path,
+        default=None,
+        help="Folder to search. Defaults to the current directory.",
+    )
+    status_parser.set_defaults(func=_run_repo_status)
 
     # === VALIDATE MANIFEST COMMAND ===
 
