@@ -180,7 +180,7 @@ type = "string"
 
 [field.repository.kind]
 constraints = ["nonempty"]
-required = true
+required = false
 type = "string"
 
 [field.repository.status]

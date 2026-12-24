@@ -10,7 +10,7 @@ type: software
 
 title: "Structural Explainability SE Manifest Schema"
 # Set version and date-released to match latest git tag or release.
-version: "0.9.1"
+version: "0.9.2"
 date-released: "2026-12-24"
 
 authors:

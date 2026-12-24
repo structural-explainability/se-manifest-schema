@@ -61,6 +61,13 @@ def test_own_manifest_is_valid() -> None:
     assert errors == [], "\n".join(errors)
 
 
+def test_repository_kind_is_optional() -> None:
+    schema = cast(ManifestSchemaData, load_schema())
+    manifest = load_manifest()
+    del manifest["repository"]["kind"]
+    assert validate_manifest(manifest, schema) == []
+
+
 def test_valid_manifest_passes() -> None:
     errors = validate_manifest(_minimal_manifest(), _minimal_schema())
     assert errors == []

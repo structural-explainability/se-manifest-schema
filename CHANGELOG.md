@@ -13,6 +13,16 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.9.2] - 2026-12-24
+
+### Changed
+
+- `kind` in `[repository]` is optional.
+  Existing values stay valid, and `schema_version` stays 0.9.0.
+  `class`, dependency `kind`, and formalization `kind` are unchanged.
+
+---
+
 ## [0.9.1] - 2026-12-24
 
 ### Changed
@@ -459,7 +469,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-manifest-schema/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.9.2
 [0.9.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.9.1
 [0.9.0]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.9.0
 [0.8.1]: https://github.com/structural-explainability/se-manifest-schema/releases/tag/v0.8.1
